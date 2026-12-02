@@ -339,7 +339,7 @@ assert.ok(battle.includes('const answerStartY = phoneQuestionLayout ? 190 :') &&
 
 // Teacher username login maps public usernames to Firebase's internal synthetic email identifiers.
 assert.match(read("../teacher-dashboard.html"), /Username or email/);
-assert.match(read("../teacher-dashboard.html"), /src\/dashboard\.js\?v=report-batch-1/);
+assert.match(read("../teacher-dashboard.html"), /src\/dashboard\.js\?v=dashboard-batch-2/);
 assert.match(dashboard, /username\s*=\s*identifier\.toLowerCase\(\)/);
 assert.match(dashboard, /username\+"@teachers\.grammar-defenders\.invalid"/);
 assert.match(dashboard, /Use a username with 3–32 letters/);
