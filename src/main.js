@@ -173,9 +173,13 @@ async function flushPendingAttempts() {
       // validate each student's own attempt record.
       const batch = pendingAttempts.slice(0, 20);
       const batchUpdates = {};
-      for (const item of batch) batchUpdates[item.key] = item.data;
+      for (const item of batch) {
+        // Write each attempt at its own leaf path. The database rules grant
+        // students permission at $attemptId, not at the parent /attempts node.
+        batchUpdates["sessions/" + sessionId + "/attempts/" + item.key] = item.data;
+      }
       try {
-        await dbUpdate("sessions/" + sessionId + "/attempts", batchUpdates);
+        await dbUpdate("", batchUpdates);
         const savedKeys = new Set(batch.map(item => item.key));
         pendingAttempts = pendingAttempts.filter(item => !savedKeys.has(item.key));
         persistPendingAttempts();
