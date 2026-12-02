@@ -352,7 +352,7 @@ assert.match(main, /document\.getElementById\("teacher-access"\)\?\.remove\(\)/,
 assert.match(css, /body\.student-session-join:not\(\.playing\) \.app-shell > :not\(#student-join-screen\)/, "The QR join-only layout must stop hiding the game once gameplay begins.");
 assert.match(css, /body\.student-session-join #student-join-screen/);
 assert.match(html, /css\/game\.css\?v=connection-recovery-status-1/);
-assert.match(html, /src\/main\.js\?v=attempt-batch-sync-2/);
+assert.match(html, /src\/main\.js\?v=attempt-batch-sync-3/);
 
 
 // One public entry point: the homepage introduces the game and provides teacher login.
