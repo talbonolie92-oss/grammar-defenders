@@ -260,6 +260,7 @@ assert.ok(main.includes("emerald-frontier:pending-result:"), "Unsent final resul
 assert.ok(main.includes("localStorage.setItem(resultStorageKey(), JSON.stringify(pendingResultMeta))"), "The final score must be persisted locally before Firebase sync.");
 assert.ok(main.includes('window.addEventListener("online"'), "Pending attempts and results must retry when the browser reconnects.");
 assert.ok(main.includes('dbWatch(".info/connected"'), "Firebase connectivity must be monitored independently of browser online state.");
+assert.ok(main.includes("pendingAttempts.slice(0, 20)") && main.includes('dbUpdate("sessions/" + sessionId + "/attempts", batchUpdates)') && main.includes("pendingAttempts.filter(item => !savedKeys.has(item.key))"), "Queued question attempts must sync in bounded atomic batches without dropping attempts added during an in-flight sync.");
 assert.ok(main.includes("if (navigator.onLine === false) throw new Error"), "Offline final results must remain pending instead of being reported as synced.");
 assert.ok(battle.includes("Number(saved.energy ?? 150)"), "A zero-energy checkpoint must restore as zero, not reset to the starting energy.");
 assert.ok(battle.includes("Number(saved.baseHealth ?? 100)"), "A zero-health checkpoint must restore as zero, not reset to full health.");
