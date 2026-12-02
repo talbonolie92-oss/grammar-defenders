@@ -167,10 +167,17 @@ async function flushPendingAttempts() {
   if (attemptFlushPromise) return attemptFlushPromise;
   attemptFlushPromise = (async () => {
     while (pendingAttempts.length && navigator.onLine !== false) {
-      const item = pendingAttempts[0];
+      // A reconnect can leave several attempts queued. Sync them in a small
+      // atomic multi-location update instead of sending one request per answer.
+      // Stable push keys make retries idempotent; the Firebase rules still
+      // validate each student's own attempt record.
+      const batch = pendingAttempts.slice(0, 20);
+      const batchUpdates = {};
+      for (const item of batch) batchUpdates[item.key] = item.data;
       try {
-        await dbSet("sessions/" + sessionId + "/attempts/" + item.key, item.data);
-        pendingAttempts.shift();
+        await dbUpdate("sessions/" + sessionId + "/attempts", batchUpdates);
+        const savedKeys = new Set(batch.map(item => item.key));
+        pendingAttempts = pendingAttempts.filter(item => !savedKeys.has(item.key));
         persistPendingAttempts();
       } catch (error) {
         console.warn("Question attempt remains safely queued for sync:", error);
