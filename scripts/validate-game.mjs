@@ -255,7 +255,7 @@ assert.ok(firebase.includes("auth.authStateReady()"), "Refresh recovery must wai
 // Offline-safe Firebase synchronization regression checks.
 assert.ok(main.includes("emerald-frontier:pending-attempts:"), "Unsent question attempts must have a device-local queue.");
 assert.ok(main.includes("localStorage.setItem(attemptQueueStorageKey()"), "Question attempts must be persisted before network sync.");
-assert.ok(main.includes('dbSet("sessions/" + sessionId + "/attempts/" + item.key, item.data)'), "Queued question attempts must sync with stable Firebase keys.");
+assert.ok(main.includes("batchUpdates[item.key] = item.data") && main.includes("new Set(batch.map(item => item.key))"), "Queued question attempts must retain stable Firebase keys when synced.");
 assert.ok(main.includes("emerald-frontier:pending-result:"), "Unsent final results must survive a page refresh.");
 assert.ok(main.includes("localStorage.setItem(resultStorageKey(), JSON.stringify(pendingResultMeta))"), "The final score must be persisted locally before Firebase sync.");
 assert.ok(main.includes('window.addEventListener("online"'), "Pending attempts and results must retry when the browser reconnects.");
